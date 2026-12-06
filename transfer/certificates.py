@@ -28,7 +28,7 @@ def generate(source, reports, output):
     output.mkdir(parents=True, exist_ok=True)
     proof_sources = []
     selected = {'threshold-2-of-4': 'ThresholdFour', 'parity-3': 'ParityThree',
-                'cycle-5-edge': 'CycleFive'}
+                'cycle-4-edge': 'CycleFour', 'cycle-5-edge': 'CycleFive'}
     for line in reports.read_text().splitlines():
         case = json.loads(line)
         if case['name'] not in selected:
@@ -77,10 +77,14 @@ end {name}
 #print axioms {name}.cost
 """)
         proof_sources.append(name)
-    if len(set(selected.values()) & set(proof_sources)) != len(selected):
+    if not {'ThresholdFour', 'ParityThree', 'CycleFive'} <= set(proof_sources):
         raise ValueError('missing a selected case')
-    for name in ('TransferCircuits', 'TransferExamples', 'ThreeRows', 'CycleFourGreedy',
-                 'CyclePackingData', 'CyclePacking', 'ThresholdBoundary'):
+    examples_to_copy = ['TransferCircuits', 'TransferExamples', 'ThreeRows', 'CycleFourGreedy',
+                        'CyclePackingData', 'CyclePacking', 'ThresholdBoundary', 'PartialExtension',
+                        'ParitySixRows']
+    if 'CycleFour' in proof_sources:
+        examples_to_copy.append('BipartiteRows')
+    for name in examples_to_copy:
         examples = Path(__file__).resolve().with_name(name + '.lean')
         (output / examples.name).write_bytes(examples.read_bytes())
         proof_sources.append(name)

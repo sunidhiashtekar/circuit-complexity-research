@@ -1,0 +1,133 @@
+{
+  "positives": [
+    59,
+    60,
+    87,
+    101,
+    102,
+    107,
+    112
+  ],
+  "negatives": [
+    30,
+    43,
+    51,
+    71,
+    81,
+    96
+  ],
+  "exhaustive": [
+    {
+      "budget": 7,
+      "omitted": null,
+      "status": "excluded",
+      "states": 38324,
+      "visits": 1578289
+    },
+    {
+      "budget": 7,
+      "omitted": 30,
+      "status": "reachable",
+      "states": 11307,
+      "visits": 400786
+    },
+    {
+      "budget": 7,
+      "omitted": 43,
+      "status": "reachable",
+      "states": 15284,
+      "visits": 529477
+    },
+    {
+      "budget": 7,
+      "omitted": 51,
+      "status": "reachable",
+      "states": 21837,
+      "visits": 815036
+    },
+    {
+      "budget": 7,
+      "omitted": 59,
+      "status": "reachable",
+      "states": 31498,
+      "visits": 1168360
+    },
+    {
+      "budget": 7,
+      "omitted": 60,
+      "status": "reachable",
+      "states": 24631,
+      "visits": 936938
+    },
+    {
+      "budget": 7,
+      "omitted": 71,
+      "status": "reachable",
+      "states": 7357,
+      "visits": 263832
+    },
+    {
+      "budget": 7,
+      "omitted": 81,
+      "status": "reachable",
+      "states": 13835,
+      "visits": 518857
+    },
+    {
+      "budget": 7,
+      "omitted": 87,
+      "status": "reachable",
+      "states": 8160,
+      "visits": 290775
+    },
+    {
+      "budget": 7,
+      "omitted": 96,
+      "status": "reachable",
+      "states": 5417,
+      "visits": 203760
+    },
+    {
+      "budget": 7,
+      "omitted": 101,
+      "status": "reachable",
+      "states": 11908,
+      "visits": 459033
+    },
+    {
+      "budget": 7,
+      "omitted": 102,
+      "status": "reachable",
+      "states": 15909,
+      "visits": 581979
+    },
+    {
+      "budget": 7,
+      "omitted": 107,
+      "status": "reachable",
+      "states": 105,
+      "visits": 2884
+    },
+    {
+      "budget": 7,
+      "omitted": 112,
+      "status": "reachable",
+      "states": 9206,
+      "visits": 328697
+    }
+  ],
+  "sat": [
+    {
+      "budget": 7,
+      "status": "excluded",
+      "variables": 612,
+      "clauses": 14141
+    },
+    {
+      "budget": 8,
+      "status": "reachable",
+      "variables": 713,
+      "clauses": 17134
+    }
+  ]
+}

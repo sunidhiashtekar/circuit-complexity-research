@@ -62,9 +62,13 @@ def verify(directory, interval_only=False, transfer=None, headline=False):
                                                'TransferExamples.parity_binary_sharp')
             standalone = {
                 'ThreeRows': ('at_most_one_binary',),
+                'CycleFour': ('binary_lower', 'cost'),
                 'CycleFourGreedy': ('same_exclusion', 'every_deletion'),
                 'CyclePacking': ('small_completion', 'exact_row_count'),
                 'ThresholdBoundary': ('characterization',),
+                'PartialExtension': ('adds_row',),
+                'BipartiteRows': ('seven_lower', 'complete_attains', 'every_deletion'),
+                'ParitySixRows': ('lower_on_six', 'every_six'),
             }
             targets.update((module, tuple(f'{module}.{name}' for name in names))
                            for module, names in standalone.items() if module in generated)

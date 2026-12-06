@@ -1,0 +1,2 @@
+'ParitySixRows.lower_on_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySixRows.every_six' depends on axioms: [propext, Classical.choice, Quot.sound]

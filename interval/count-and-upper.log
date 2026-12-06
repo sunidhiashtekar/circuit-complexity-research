@@ -1,0 +1,3 @@
+'IntervalHeadline.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalHeadline.middle_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalHeadline.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

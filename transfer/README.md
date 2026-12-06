@@ -39,6 +39,10 @@ For the two four-cycle samples, a direct enumeration in Lean independently verif
 
 The five-cycle needs exactly ten rows to force a seven-binary-gate lower bound. The proof exhibits ten pairwise disjoint disagreement sets among two sets of five rotated circuits. Any nine-row sample misses one set and therefore has a completion using at most six AND/OR gates. The discovery search and the formal proof are separate. [Exact Lean theorem](CyclePacking.lean) · [Circuits and row sets](CyclePackingData.lean) · [Discovery trace](cycle-five-hitting-trace.jsonl)
 
+`PartialExtension.adds_row` lifts a positive lower bound by forcing the use of an extra pin. The seven-row sample for \(K_{3,4}\) attains the resulting six-gate bound. Each row is necessary within that sample, as the seven deletion witnesses show. [Lifting theorem](PartialExtension.lean) · [Bipartite proof and circuits](BipartiteRows.lean) · [Axiom reports](bipartite.log)
+
+Three-input parity has exact cost four on any six of its eight rows. The lower bound enumerates signed three-gate programs and proves that the enumeration is sound for AND/OR circuits with shared intermediate wires. The upper witness test checks three four-gate expressions under input permutations and sign changes. [Lean proof and formulas](ParitySixRows.lean) · [Axiom reports](parity-six-verified.log)
+
 ## Replay
 
 From the maths workspace:

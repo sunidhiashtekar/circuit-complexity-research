@@ -1,6 +1,6 @@
 # A sharp circuit lower bound on a seven-input Boolean interval
 
-[Manuscript PDF](interval.pdf) and [LaTeX source](interval.tex). This is the manuscript draft. Its bundled replay of the full sixteen-value profile is in progress.
+[Manuscript PDF](interval.pdf) and [LaTeX source](interval.tex). Lean has independently replayed the count of 524,288 completions and the eight-gate witness against the two pinned endpoints. The fresh replays of the universal lower bound and the full sixteen-value profile are in progress. [Count and construction axiom reports](count-and-upper.log)
 
 ## Formal statements
 
@@ -32,3 +32,14 @@ python3 interval/replay.py /path/to/pequalnp-proofs/lean --family family
 ```
 
 The finite searches propose certificates. The Lean checker establishes the exclusions. For the original family formulas and additional experiments, see `pnp-work/family/README.md` in the workspace.
+
+## A smaller sample found by search
+
+Greedy deletion reduced the manuscript's 48 sampled rows to a 13-row candidate. The false rows are 30, 43, 51, 71, 81, and 96. The true rows are 59, 60, 87, 101, 102, 107, and 112. An exhaustive circuit search and a separate CaDiCaL encoding both exclude seven binary gates. CaDiCaL also finds an eight-gate completion. The exhaustive search finds a circuit with at most seven gates after dropping any one of the 13 rows. This sample is a computational result. The manuscript's Lean certificate uses the 48 rows described in the draft. [Circuit and SAT receipts](compact-sample.json)
+
+From the standalone release, compile `family/full_table_search.cpp` and provide the CaDiCaL executable from the pinned Lean toolchain:
+
+```sh
+c++ -O3 -std=c++17 family/full_table_search.cpp -o /tmp/interval-search
+python3 interval/check_compact_sample.py /tmp/interval-search /path/to/cadical --family family
+```
