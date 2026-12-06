@@ -18,14 +18,14 @@ For example, number the vertices of a cycle from 0 to 4 and encode a selected ve
 
 ## Deletion can stop above the global minimum
 
-For a four-cycle, one deletion order retained four rows. A second order retained five. Both exclude circuits with at most two binary gates, and every single-row deletion from either sample admits a circuit at that budget in the exhaustive native search.
+For a four-cycle, one deletion order retained four rows. A second order retained five. Lean's direct enumeration of two-gate signed circuits verified both exclusions and that every single-row deletion from either sample admits a circuit at the tested budget.
 
 | Four-cycle sample | False rows | True rows |
 | --- | --- | --- |
 | Four rows | 5, 10 | 6, 9 |
 | Five rows | 5, 10 | 7, 9, 14 |
 
-There is a general reason the four-row example is sample-minimal. Given three distinct inputs, either their labels are constant or one label is exceptional. Choose one literal that separates the exceptional input from each of the other two. A conjunction of the literals singles out that input, with a free output complement if its label is zero. Lean verifies this construction for arbitrary input types in `ThreeRows.at_most_one_binary`. The four- and five-row exclusions and single-deletion results are recorded as native search evidence.
+There is a general reason the four-row example is sample-minimal. Given three distinct inputs, either their labels are constant or one label is exceptional. Choose one literal that separates the exceptional input from each of the other two. A conjunction of the literals singles out that input, with a free output complement if its label is zero. Lean verifies this construction for arbitrary input types in `ThreeRows.at_most_one_binary`. Together with the checked two-gate exclusion this certifies the four-row minimum. The five-row sample is a counterexample to the claim that every sample left by greedy deletion has globally minimum cardinality. [Lean enumeration](CycleFourGreedy.lean) · [Axiom reports](four-cycle.log)
 
 We also checked a full cardinality layer for the smallest threshold and parity cases. Every 9-row subset of the complete 2-of-4 table admits a circuit with at most six binary gates, and every 6-row subset of three-input parity admits one with at most five. Since dropping constraints preserves these upper bounds, the global sample minima in the native search are **10 for 2-of-4 threshold and 7 for three-input parity** at the given budgets. Exhaustive coverage of the full layer involved 11,440 and 28 row sets, respectively. Constant samples have immediate completions. [Enumeration source and receipts](README.md)
 

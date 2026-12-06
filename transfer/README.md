@@ -33,6 +33,8 @@ A separate encoding asks CaDiCaL for an AND-inverter graph on the sampled rows. 
 
 For any three distinct rows there is a completion with at most one binary gate and free complements. The minority label can be separated from each majority row by one literal. [Lean statement](ThreeRows.lean) · [Axiom report](three-rows.log)
 
+For the two four-cycle samples, a direct enumeration in Lean independently verifies both two-gate exclusions and each deletion witness. It includes both signs of all input and gate wires, unused gates, and constant columns. [Four-cycle enumeration](CycleFourGreedy.lean) · [Axiom reports](four-cycle.log)
+
 ## Replay
 
 From the maths workspace:
