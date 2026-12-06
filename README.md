@@ -17,3 +17,5 @@ The 12-PR and 6-merge targets start at zero for this cycle. The preceding cycle 
 Lean completed the three transfer lower-bound checks. A finite full-layer search found sample minima for 2-of-4 threshold, three-input parity, and the four-cycle at their tested gate budgets. The transfer report documents the checked bounds and the greedy deletion counterexample. A later desk read showed assignment issuance paused.
 
 The five-cycle study then found a ten-set disagreement packing. The exact row-count theorem certifies that every sample with at most nine rows admits a small circuit and that the ten-row sample excludes every circuit at the lower gate budget. The witnesses are rotations of two simple edge modifications. The next comparison is to test the same packing strategy on other graph families and smaller partial tables.
+
+The threshold follow-up identifies all successful samples rather than only their minimum size. The 2-of-4 threshold certificate must contain every weight-one and weight-two row. Each omission has a five-gate witness. [Lean characterization](transfer/ThresholdBoundary.lean)

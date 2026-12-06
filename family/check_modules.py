@@ -64,6 +64,7 @@ def verify(directory, interval_only=False, transfer=None, headline=False):
                 'ThreeRows': ('at_most_one_binary',),
                 'CycleFourGreedy': ('same_exclusion', 'every_deletion'),
                 'CyclePacking': ('small_completion', 'exact_row_count'),
+                'ThresholdBoundary': ('characterization',),
             }
             targets.update((module, tuple(f'{module}.{name}' for name in names))
                            for module, names in standalone.items() if module in generated)

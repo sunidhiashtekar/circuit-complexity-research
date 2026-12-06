@@ -31,6 +31,8 @@ The additional [minimum-row enumerator](minimum_rows.py) tested a full cardinali
 
 A separate encoding asks CaDiCaL for an AND-inverter graph on the sampled rows. It allows unused gates and both signs of every operand and output. It agreed with the exclusions for 2-of-4 threshold, three-input parity, and both cycles, and found a solution one gate above each. It found solutions at nine for 3-of-5 threshold and four-input parity, with both eight-gate exclusion queries timing out. The SAT results are an independent computational check. [Encoding](sat_crosscheck.py) · [Results](sat-crosscheck.jsonl)
 
+The 2-of-4 threshold characterization strengthens its sample minimum to uniqueness. The four weight-one rows and six weight-two rows occur in every certificate at budget six. For each of those rows, a five-gate AND/OR circuit changes only its label. [Threshold characterization](ThresholdBoundary.lean) · [Axiom report](threshold-boundary.log)
+
 For any three distinct rows there is a completion with at most one binary gate and free complements. The minority label can be separated from each majority row by one literal. [Lean statement](ThreeRows.lean) · [Axiom report](three-rows.log)
 
 For the two four-cycle samples, a direct enumeration in Lean independently verifies both two-gate exclusions and each deletion witness. It includes both signs of all input and gate wires, unused gates, and constant columns. [Four-cycle enumeration](CycleFourGreedy.lean) · [Axiom reports](four-cycle.log)

@@ -80,7 +80,7 @@ end {name}
     if len(set(selected.values()) & set(proof_sources)) != len(selected):
         raise ValueError('missing a selected case')
     for name in ('TransferCircuits', 'TransferExamples', 'ThreeRows', 'CycleFourGreedy',
-                 'CyclePackingData', 'CyclePacking'):
+                 'CyclePackingData', 'CyclePacking', 'ThresholdBoundary'):
         examples = Path(__file__).resolve().with_name(name + '.lean')
         (output / examples.name).write_bytes(examples.read_bytes())
         proof_sources.append(name)
