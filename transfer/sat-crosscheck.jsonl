@@ -1,0 +1,6 @@
+{"name": "threshold-2-of-4", "results": [{"budget": 6, "status": "excluded", "variables": 383, "clauses": 6240}, {"budget": 7, "status": "reachable", "variables": 459, "clauses": 7910}]}
+{"name": "threshold-3-of-5", "results": [{"budget": 8, "status": "time-cap", "variables": 741, "clauses": 15972}, {"budget": 9, "status": "reachable", "variables": 850, "clauses": 19154}]}
+{"name": "parity-3", "results": [{"budget": 5, "status": "excluded", "variables": 244, "clauses": 3126}, {"budget": 6, "status": "reachable", "variables": 303, "clauses": 4163}]}
+{"name": "parity-4", "results": [{"budget": 8, "status": "time-cap", "variables": 587, "clauses": 10987}, {"budget": 9, "status": "reachable", "variables": 677, "clauses": 13325}]}
+{"name": "cycle-4-edge", "results": [{"budget": 2, "status": "excluded", "variables": 83, "clauses": 862}, {"budget": 3, "status": "reachable", "variables": 125, "clauses": 1410}]}
+{"name": "cycle-5-edge", "results": [{"budget": 6, "status": "excluded", "variables": 409, "clauses": 7343}, {"budget": 7, "status": "reachable", "variables": 489, "clauses": 9232}]}

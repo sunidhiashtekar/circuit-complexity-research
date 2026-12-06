@@ -1,0 +1,34 @@
+# How many truth-table rows force a circuit lower bound?
+
+**Sunidhi Ashtekar · December 2026 · Research report**
+
+A partially specified Boolean table labels a set of input rows and leaves all other outputs free. We ask for the smallest number of labeled rows inherited from a given function that already excludes a circuit budget. We count binary AND/OR gates and give complementation at zero cost. A binary lower bound in this model remains valid for ordinary AND/OR/NOT circuits, including circuits that share intermediate wires.
+
+## Transfer of the interval method
+
+The [interval manuscript](../interval/interval.pdf) uses agreement rows of two endpoints to prove a bound that holds for a large set of completions. In this study we selected rows from unrelated truth tables. We chose symmetric threshold functions, affine parity functions, and graph edge predicates, then tested two members of each family. To compress a sample, we removed a row whenever an exhaustive search still excluded the prescribed gate budget. Repeating rows formats the sample for the Lean certificate. Each of the three formalized samples fits all false/true comparisons in 32 pairs.
+
+| Specification | Rows fixed | Binary lower bound | Lean evidence |
+| --- | ---: | ---: | --- |
+| 2-of-4 threshold | 10 | 7 | `ThresholdFour.binary_lower` |
+| Parity on three inputs | 7 | 6 | `ParityThree.binary_lower` |
+| Five-cycle edge detection | 10 | 7 | `CycleFive.binary_lower` |
+
+For example, number the vertices of a cycle from 0 to 4 and encode a selected vertex set as an integer. Force output one on rows **11, 13, 21, 22, 26**, and output zero on rows **5, 9, 10, 18, 20**. Lean shows that every completion has binary cost at least seven. The specifications are stated on seven-input functions with the two extra pins set to zero on the sampled rows. Other rows can depend arbitrarily on those pins. An explicit seven-gate circuit computes the entire five-cycle predicate and attains the bound. The 2-of-4 threshold also has a seven-gate completion. The parity witness uses six binary gates and two NOTs. [Checked declarations and experiment](README.md)
+
+## Deletion can stop above the global minimum
+
+For a four-cycle, one deletion order retained four rows. A second order retained five. Both exclude circuits with at most two binary gates, and every single-row deletion from either sample admits a circuit at that budget in the exhaustive native search.
+
+| Four-cycle sample | False rows | True rows |
+| --- | --- | --- |
+| Four rows | 5, 10 | 6, 9 |
+| Five rows | 5, 10 | 7, 9, 14 |
+
+There is a general reason the four-row example is sample-minimal. Given three distinct inputs, either their labels are constant or one label is exceptional. Choose one literal that separates the exceptional input from each of the other two. A conjunction of the literals singles out that input, with a free output complement if its label is zero. Lean verifies this construction for arbitrary input types in `ThreeRows.at_most_one_binary`. The four- and five-row exclusions and single-deletion results are recorded as native search evidence.
+
+We also checked a full cardinality layer for the smallest threshold and parity cases. Every 9-row subset of the complete 2-of-4 table admits a circuit with at most six binary gates, and every 6-row subset of three-input parity admits one with at most five. Since dropping constraints preserves these upper bounds, the global sample minima in the native search are **10 for 2-of-4 threshold and 7 for three-input parity** at the given budgets. Exhaustive coverage of the full layer involved 11,440 and 28 row sets, respectively. Constant samples have immediate completions. [Enumeration source and receipts](README.md)
+
+## Scope and prior work
+
+The partial minimum circuit size problem already formalizes synthesis from incomplete tables. Exact synthesis with don't-care assignments also has a substantial literature. The contribution here is a set of reproducible small instances, a checked transfer of the lower-bound method to three unrelated families, and a concrete example where greedy row removal leaves a larger certificate. The search has not established global row minima for the larger members, including the five-cycle. The experiments cover these examples and do not establish performance on arbitrary circuit families. [Hirahara, Partial MCSP](https://eccc.weizmann.ac.il/report/2022/119/) · [Reichl, Slivovsky, and Szeider, QBF-based exact synthesis](https://doi.org/10.1609/AAAI.V37I4.25524)

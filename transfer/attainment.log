@@ -1,0 +1,4 @@
+'TransferExamples.threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferExamples.cycle_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferExamples.parity_binary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TransferExamples

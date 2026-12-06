@@ -1,0 +1,8 @@
+Lean 4.36.0, from the completed local kernel replay
+
+'ThresholdFour.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdFour.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityThree.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityThree.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleFive.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleFive.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\AND}{\mathbin{\land}}
+\newcommand{\OR}{\mathbin{\lor}}
+
+\title{A Sharp Circuit Lower Bound on a Seven-Input Boolean Interval}
+\author{Sunidhi Ashtekar}
+\date{Manuscript draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the pointwise interval between two explicit seven-input Boolean functions, each of exact circuit size eleven. The endpoints differ on 19 inputs, so this interval has $2^{19}=524{,}288$ completions. In a fan-in-at-most-two AND/OR/NOT model, every completion requires at least eight binary gates, even with complementation available at zero cost. An eight-gate AND/OR circuit attains the bound. We also give exact sizes for a distinguished family of 16 completions, with sizes ranging from eight to twelve. Lean checks the circuit constructions, the interval count, and the exhaustive exclusion of smaller circuits. One certificate applies to the whole interval because it uses only rows on which the endpoints agree.
+\end{abstract}
+
+\section{Model and functions}
+We count gates in acyclic single-output circuits with fan-out unrestricted, AND and OR of fan-in at most two, and unary NOT. In the physical size measure every gate costs one. To prove lower bounds we also allow complementation of an input or intermediate wire at zero cost and count only binary AND/OR gates. This enlarges the class of circuits available at a given binary-gate budget. We use the precise evaluation conventions of the Lean definitions, including the value of a wire reference outside the current stock.
+
+Write the seven input bits as $a,b,c,d,e,f,g$, indexed from zero. Using juxtaposition for conjunction, put
+\[
+B=def\OR ceg\OR bdeg\OR cfg\OR adfg\OR bdfg\OR efg.
+\]
+Let $(T_0,T_1,T_2,T_3)=(cef,dg,beg,afg)$ and define
+\[
+F_m=B\OR\bigvee_{i\,:\,\operatorname{bit}_i(m)=1} T_i,\qquad 0\le m<16.
+\]
+The endpoints $F_0$ and $F_{15}$ are the truth tables studied in OpenGoat pull requests \href{https://github.com/open-goat/pequalnp-proofs/pull/121145}{\#121145} and \href{https://github.com/open-goat/pequalnp-proofs/pull/120215}{\#120215}, respectively. Lean checks these truth-table identities. Define the interval $I$ by $F_0(x)\le h(x)\le F_{15}(x)$ for every input $x$, with $0\le1$. Where the endpoints agree, $h$ is forced. Each other row contributes an independent bit. There are 19 such rows, giving the stated cardinality. The count includes completions that fail monotonicity.
+
+\section{Exact sizes and a sharp bound}
+\begin{theorem}
+Every $h\in I$ has binary-gate cost at least eight, even with free complementation. In particular a physical circuit for $h$ with $r$ NOT gates has size at least $8+r$. The minimum physical size over $I$ is eight.
+\end{theorem}
+
+\begin{proof}
+For the lower bound, use 22 distinct common false rows and 26 distinct common true rows of the endpoints. Repeat some rows to fill 32 slots of each polarity. Evaluate each wire only on these rows and represent its values as a 64-bit column. The target column is zero on the first 32 slots and one on the last 32. Any circuit realizing any $h\in I$ must produce that column.
+
+The formal reduction projects a candidate circuit to a straight-line program on the columns, allowing free complementation. It suffices to consider subsets of the primary columns and configurations of live columns with at most $k+1$ distinct values for a remaining budget of $k$ binary gates. A possible transition selects two columns, uses a signed AND/OR operation, and may keep either operand if it is needed later. Complementation is accounted for by the permitted signed operations and either polarity of the output. If the stock cannot distinguish a paired false and true row, no continuation can distinguish that pair. At a given budget, the verifier checks that each retained configuration cannot finish immediately and that every permitted transition is covered by the preceding certified layer. Closed checks evaluate in Lean's kernel. The theorem connecting the search to circuits quantifies over all completions.
+
+For attainment, use $F_2=B\OR dg$. Put $u=e\AND f$ and $v=e\OR f$. Then
+\[
+F_2=\bigl(g\AND((c\AND v)\OR u)\bigr)\OR\bigl(d\AND(u\OR g)\bigr).
+\]
+The gates for $u$ and $v$, three more for the first branch, two for the second, and the final OR give eight. The equality is verified on the full truth table. The two inputs $a$ and $b$ become inessential in this completion.
+\end{proof}
+
+For the distinguished 16 completions, the formal development combines explicit AND/OR witnesses with separate exclusions of smaller circuits. Table~\ref{tab:profile} reports physical minima, allowing NOT gates in the comparison. The minima can increase as a term is enabled ($F_0$ to $F_1$), and they can decrease ($F_0$ to $F_2$).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+Mask $m$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\midrule
+Exact size &11&12&8&8&12&11&10&10&11&11&10&10&11&11&11&11\\
+\bottomrule
+\end{tabular}
+\caption{Exact physical circuit sizes of the distinguished completions.}
+\label{tab:profile}
+\end{table}
+
+\section{Prior work and scope}
+The partial minimum circuit size problem asks whether a partially specified table has a completion realizable within a gate budget~\cite{hirahara}. In synthesis, Reichl, Slivovsky, and Szeider use QBF to rewrite subcircuits while accounting for don't-care assignments~\cite{reichl}. Kulikov, Pechenev, and Slezkin use SAT to search for improvements inside Boolean circuits~\cite{kulikov}. Our interval gives a particular partial table and an exact, machine-checked optimum. The 16-value profile compares individual completions of that table. The sampled-row principle follows from restricting a specification. Asymptotic circuit lower bounds for explicit function families, such as those of Li and Yang~\cite{liyang}, address growth with input arity. The evidence specific to this work is the explicit endpoints, the sharp finite result, and the checked proof that the restricted specification excludes all smaller circuits.
+
+\clearpage
+\section{Reproduction}
+The Lean declarations below state the main results.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item \texttt{IntervalCount.count}
+\item \texttt{WholeInterval.binary\_lower} and \texttt{WholeInterval.optimum}
+\item \texttt{CompleteProfile.exact\_all}
+\end{itemize}
+The formalization uses Lean 4.36.0 and the OpenGoat project's pinned Mathlib. The replay script regenerates finite certificates and checks each certificate layer separately. The generator proposes data and the checked Lean theorems establish the exclusions. The script and source paths are listed in the accompanying artifact README.
+
+\paragraph{Acknowledgments.} The formalization builds on the circuit definitions and checking infrastructure of the OpenGoat project. The original proofs and discussion are linked above. The artifact records the source of each imported proof.
+
+\begin{thebibliography}{9}
+\bibitem{hirahara} S. Hirahara.
+\newblock NP-hardness of learning programs and partial MCSP.
+\newblock \emph{FOCS}, 2022. \href{https://doi.org/10.1109/FOCS54457.2022.00095}{doi:10.1109/FOCS54457.2022.00095}.
+\bibitem{reichl} F.-X. Reichl, F. Slivovsky, and S. Szeider.
+\newblock Circuit minimization with QBF-based exact synthesis.
+\newblock \emph{AAAI}, 2023. \href{https://doi.org/10.1609/AAAI.V37I4.25524}{doi:10.1609/AAAI.V37I4.25524}.
+\bibitem{kulikov} A. S. Kulikov, D. Pechenev, and N. Slezkin.
+\newblock SAT-based circuit local improvement.
+\newblock \emph{MFCS}, 2022. \href{https://doi.org/10.4230/LIPIcs.MFCS.2022.67}{doi:10.4230/LIPIcs.MFCS.2022.67}.
+\bibitem{liyang} J. Li and T. Yang.
+\newblock $3.1n-o(n)$ circuit lower bounds for explicit functions.
+\newblock \emph{ECCC}, TR21-023, 2021. \href{https://eccc.weizmann.ac.il/report/2021/023/}{Report TR21-023}.
+\end{thebibliography}
+\end{document}
