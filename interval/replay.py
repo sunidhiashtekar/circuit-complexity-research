@@ -62,7 +62,10 @@ def main(args):
                            cwd=temp, env=env, check=True)
             print(f'Checked endpoint {module} ({digest})', flush=True)
         env['PATH'] = str(Path(lean).parent) + os.pathsep + env['PATH']
-        target = ['--transfer', args.transfer.resolve()] if args.transfer else ['--interval']
+        if args.transfer:
+            target = ['--transfer', args.transfer.resolve()]
+        else:
+            target = ['--headline' if args.headline else '--interval']
         subprocess.run([sys.executable, args.family.resolve() / 'check_modules.py', *target],
                        cwd=temp, env=env, check=True)
 
@@ -72,5 +75,7 @@ if __name__ == '__main__':
     parser.add_argument('project', type=Path, help='path to the pinned pequalnp-proofs/lean directory')
     parser.add_argument('--family', type=Path, default=FAMILY, help='directory containing the proof modules')
     parser.add_argument('--lake', default='lake')
-    parser.add_argument('--transfer', type=Path, help='replay the generated transfer proofs instead')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--transfer', type=Path, help='replay the generated transfer proofs instead')
+    mode.add_argument('--headline', action='store_true', help='replay cardinality and the sharp bound separately')
     main(parser.parse_args())

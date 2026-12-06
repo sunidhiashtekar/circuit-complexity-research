@@ -18,7 +18,7 @@ SLICE = re.compile(re.escape(LIMITS) +
                    r'(?:private )?theorem (\w+) : (CoreSearch\.replaySlice [^\n]+?) := by decide \+kernel')
 
 
-def verify(directory, interval_only=False, transfer=None):
+def verify(directory, interval_only=False, transfer=None, headline=False):
     env = dict(os.environ, LEAN_PATH=str(directory) + os.pathsep + os.environ['LEAN_PATH'])
 
     def build(module, source, verify_axioms=()):
@@ -51,7 +51,7 @@ def verify(directory, interval_only=False, transfer=None):
         body = SLICE.sub(separate, source)
         return '\n'.join(imports) + '\n' + body
 
-    if interval_only or transfer:
+    if interval_only or transfer or headline:
         if transfer:
             names = ('ThresholdFour', 'ParityThree', 'CycleFive')
             targets = {name: (f'{name}.binary_lower', f'{name}.cost') for name in names}
@@ -60,6 +60,18 @@ def verify(directory, interval_only=False, transfer=None):
                 targets['TransferExamples'] = ('TransferExamples.threshold_sharp',
                                                'TransferExamples.cycle_sharp',
                                                'TransferExamples.parity_binary_sharp')
+            standalone = {
+                'ThreeRows': ('at_most_one_binary',),
+                'CycleFourGreedy': ('same_exclusion', 'every_deletion'),
+                'CyclePacking': ('small_completion', 'exact_row_count'),
+            }
+            targets.update((module, tuple(f'{module}.{name}' for name in names))
+                           for module, names in standalone.items() if module in generated)
+        elif headline:
+            targets = {'IntervalHeadline': ('IntervalHeadline.count',
+                                             'IntervalHeadline.binary_lower', 'IntervalHeadline.sharp')}
+            generated = {module: directory / (module + '.lean')
+                         for module in generate_free('WholeInterval', INTERVAL_ROOTS, 7, directory, bucket_size=48)}
         else:
             targets = {
                 'IntervalCount': ('IntervalCount.count',),
@@ -188,6 +200,7 @@ def verify(directory, interval_only=False, transfer=None):
 
     build('CompleteProfile', (SOURCE / 'CompleteProfile.lean').read_text(),
           ('CompleteProfile.exact_all','CompleteProfile.exact_duals','CompleteProfile.split_profile'))
+    build('IntervalChoices', (SOURCE / 'IntervalChoices.lean').read_text())
     build('IntervalCount', (SOURCE / 'IntervalCount.lean').read_text(), ('IntervalCount.count',))
     # Maximal false rows of the upper endpoint and minimal true rows of the lower one.
     selected = ((31, 47, 51, 71, 81, 98), (56, 84, 90, 100, 105, 106, 112))
@@ -319,7 +332,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--interval', action='store_true', help='check the interval preprint’s three headline results')
+    modes.add_argument('--headline', action='store_true', help='check the interval size and sharp bound without the 16-value profile')
     modes.add_argument('--transfer', type=Path, help='check generated transfer-study proofs from this directory')
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
-        verify(Path(directory), interval_only=args.interval, transfer=args.transfer)
+        verify(Path(directory), interval_only=args.interval, transfer=args.transfer, headline=args.headline)

@@ -35,6 +35,8 @@ For any three distinct rows there is a completion with at most one binary gate a
 
 For the two four-cycle samples, a direct enumeration in Lean independently verifies both two-gate exclusions and each deletion witness. It includes both signs of all input and gate wires, unused gates, and constant columns. [Four-cycle enumeration](CycleFourGreedy.lean) · [Axiom reports](four-cycle.log)
 
+The five-cycle needs exactly ten rows to force a seven-binary-gate lower bound. The proof exhibits ten pairwise disjoint disagreement sets among two sets of five rotated circuits. Any nine-row sample misses one set and therefore has a completion using at most six AND/OR gates. The discovery search and the formal proof are separate. [Exact Lean theorem](CyclePacking.lean) · [Circuits and row sets](CyclePackingData.lean) · [Discovery trace](cycle-five-hitting-trace.jsonl)
+
 ## Replay
 
 From the maths workspace:
@@ -44,6 +46,8 @@ c++ -O3 -std=c++17 pnp-work/family/full_table_search.cpp -o /tmp/circuit-transfe
 python3 research/circuit-complexity/transfer/scout.py /tmp/circuit-transfer > /tmp/scout.jsonl
 python3 research/circuit-complexity/transfer/minimum_rows.py /tmp/circuit-transfer /tmp/scout.jsonl
 python3 research/circuit-complexity/transfer/sat_crosscheck.py /path/to/cadical /tmp/scout.jsonl
+python3 research/circuit-complexity/transfer/cycle_hitting.py /path/to/cadical /tmp/cycle-five-trace.jsonl
+python3 research/circuit-complexity/transfer/cycle_packing.py /tmp/cycle-five-trace.jsonl /tmp/CyclePackingDataCandidate.lean
 python3 research/circuit-complexity/transfer/certificates.py pnp-work/family /tmp/scout.jsonl /tmp/transfer-proofs
 python3 research/circuit-complexity/interval/replay.py pequalnp-proofs/lean --transfer /tmp/transfer-proofs
 ```

@@ -29,12 +29,14 @@ class CNF:
 
 def encode(arity, rows, labels, budget):
     cnf = CNF()
+    cnf.gate_selectors = []
     wires = [[1] * len(rows)]
     wires.extend([[1 if row >> pin & 1 else -1 for row in rows] for pin in range(arity)])
     for _ in range(budget):
         # The selectors are global, whereas a selected operand has one value per row.
         stock = wires + [[-v for v in wire] for wire in wires]
         left, right = cnf.exactly_one(len(stock)), cnf.exactly_one(len(stock))
+        cnf.gate_selectors.append((left, right))
         cnf.clauses.extend([-a, -b] for i, a in enumerate(left) for b in right[:i])
         result = []
         for refs in zip(*stock):
@@ -46,27 +48,34 @@ def encode(arity, rows, labels, budget):
             result.append(out)
         wires.append(result)
     outputs = wires + [[-v for v in wire] for wire in wires]
-    for select, col in zip(cnf.exactly_one(len(outputs)), outputs):
+    cnf.output_selectors = cnf.exactly_one(len(outputs))
+    for select, col in zip(cnf.output_selectors, outputs):
         cnf.clauses.extend([-select, v if label else -v] for v, label in zip(col, labels))
     return cnf
+
+
+def sat_model(form, solver, path, timeout=45):
+    form.write(path)
+    done = subprocess.run([solver, '-q', path], text=True, capture_output=True, timeout=timeout)
+    if done.returncode == 20:
+        return None
+    if done.returncode != 10:
+        raise RuntimeError(f'CaDiCaL failed: {done.stdout}\n{done.stderr}')
+    model = set(int(v) for line in done.stdout.splitlines() if line.startswith('v ')
+                for v in line[2:].split())
+    if not all(any(lit in model for lit in clause) for clause in form.clauses):
+        raise ValueError('CaDiCaL model fails direct CNF validation')
+    return model
 
 
 def query(solver, path, arity, case, k):
     yes, no = case['positives'], case['negatives']
     form = encode(arity, no + yes, [False] * len(no) + [True] * len(yes), k)
-    form.write(path)
     try:
-        done = subprocess.run([solver, '-q', path], text=True, capture_output=True, timeout=45)
+        model = sat_model(form, solver, path)
     except subprocess.TimeoutExpired:
         return dict(budget=k, status='time-cap', variables=form.variables, clauses=len(form.clauses))
-    if done.returncode not in (10, 20):
-        raise RuntimeError(f'CaDiCaL failed: {done.stdout}\n{done.stderr}')
-    if done.returncode == 10:
-        model = set(int(v) for line in done.stdout.splitlines() if line.startswith('v ')
-                    for v in line[2:].split())
-        if not all(any(lit in model for lit in clause) for clause in form.clauses):
-            raise ValueError('CaDiCaL model fails direct CNF validation')
-    return dict(budget=k, status='reachable' if done.returncode == 10 else 'excluded',
+    return dict(budget=k, status='reachable' if model is not None else 'excluded',
                 variables=form.variables, clauses=len(form.clauses))
 
 

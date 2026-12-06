@@ -23,6 +23,8 @@ From the maths workspace, with `lake` available on `PATH`:
 python3 research/circuit-complexity/interval/replay.py pequalnp-proofs/lean
 ```
 
+Append `--headline` to replay `IntervalHeadline.count`, `IntervalHeadline.binary_lower`, and `IntervalHeadline.sharp` independently of the complete profile. This path uses the exact two endpoint blobs and the same sampled rows as the manuscript. It checks the eight-gate construction directly.
+
 When using the standalone artifact, pass its source directory with `--family family`. The interval driver requires a built clone of the pinned Lean project. It keeps generated proof files and compiled objects in temporary directories. From the artifact root:
 
 ```sh
